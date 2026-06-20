@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-parchment: #FDF8F3;
+  --color-ink: #1B1F3B;
+  --color-terracotta: #E07A5F;
+  --color-sage: #81B29A;
+  --color-mustard: #F2CC8F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Literata", "Noto Sans JP", "Noto Sans KR", serif;
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Bricolage Grotesque", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  color: var(--color-ink);
+}
+
+/* 轻微纸纹背景 */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(242, 204, 143, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 80% 80%, rgba(129, 178, 154, 0.1) 0%, transparent 25%);
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7EDE3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C8B8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BBA896;
+}
+
+/* 3D 翻卡效果 */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* 印章风格边框 */
+.stamp-border {
+  border: 2px dashed var(--color-ink);
+  box-shadow: 2px 2px 0 rgba(27, 31, 59, 0.08);
+}
+
+/* 表单聚焦样式 */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.25);
+}
+
+/* 动画延迟工具类 */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
